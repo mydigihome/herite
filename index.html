@@ -11,23 +11,18 @@
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;background:#fff}
 body{font-weight:500;font-family:Archivo,Helvetica,Arial,sans-serif;color:#000;-webkit-font-smoothing:antialiased}
-#stage{position:relative;min-height:max(100vh,620px);min-height:max(100svh,620px);overflow:hidden;display:flex;flex-direction:column;align-items:center}
+#stage{position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden;display:flex;flex-direction:column;align-items:center}
 #cloth{position:absolute;inset:0;width:100%;height:100%;display:block}
-#brand{position:relative;flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,3vh,34px);padding:32px 24px 30px;text-align:center}
-#mark{width:min(82vw,760px,max(74vh,264px));line-height:0}
+#brand{position:relative;flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,3vh,34px);padding:32px 24px 0;text-align:center}
+#mark{width:min(82vw,760px);line-height:0}
 #mark svg{width:100%;height:auto;display:block}
 #tag{font-size:clamp(1.25rem,2vw,1.75rem);line-height:1.3}
 #ask{position:relative;width:100%;max-width:468px;padding:0 24px max(44px,env(safe-area-inset-bottom));text-align:center}
 #hook{font-size:1.0625rem;line-height:1.45;margin-bottom:18px;text-wrap:balance}
 form{display:flex;flex-direction:column;gap:10px}
-input[type=email],input[type=text]{width:100%;height:54px;padding:0 18px;border:2px solid #000;border-radius:0;background:#fff;font:inherit;font-size:1.0625rem;color:#000}
+input[type=email]{width:100%;height:58px;padding:0 18px;border:2px solid #000;border-radius:0;background:#fff;font:inherit;font-size:1.0625rem;color:#000}
 input::placeholder{color:#595959;opacity:1}
-fieldset{border:0;padding:0;min-width:0}legend{padding:6px 0 8px;font-size:1rem;line-height:1.3;text-align:left}
-.pick{display:flex}.pick label{flex:1;position:relative;margin-left:-2px;cursor:pointer}.pick label:first-child{margin-left:0}
-.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-.pick span{display:flex;align-items:center;justify-content:center;height:46px;border:2px solid #000;background:#fff;font-size:1rem}
-.pick input:checked+span{background:#000;color:#fff}.pick input:focus-visible+span{outline:2px solid #000;outline-offset:3px;position:relative;z-index:1}
-#go{margin-top:8px;height:60px;border:2px solid #000;border-radius:0;background:#000;color:#fff;font:750 1.0625rem/1 Archivo,Helvetica,Arial,sans-serif;font-stretch:116%;cursor:pointer;transition:background .15s,color .15s}
+#go{height:60px;border:2px solid #000;border-radius:0;background:#000;color:#fff;font:750 1.0625rem/1 Archivo,Helvetica,Arial,sans-serif;font-stretch:116%;cursor:pointer;transition:background .15s,color .15s}
 #go:hover{background:#fff;color:#000}#go:disabled{opacity:.6}
 :focus-visible{outline:2px solid #000;outline-offset:3px}
 #err{font-size:.95rem;line-height:1.4}#err:not(:empty){padding-top:4px}
@@ -53,11 +48,8 @@ fieldset{border:0;padding:0;min-width:0}legend{padding:6px 0 8px;font-size:1rem;
     <div id="open">
       <p id="hook" data-e="Hook">The first drop is coming. The list hears first.</p>
       <form id="f" novalidate>
-        <input type="text" id="nm" name="name" autocomplete="name" autocapitalize="words" placeholder="First and last name" aria-label="First and last name" aria-describedby="err">
         <input type="email" id="em" name="email" autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email" aria-describedby="err">
         <input class="trap" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <fieldset><legend data-e="Product question">What do you want first?</legend><div class="pick"><label><input type="radio" name="want" value="Boxers"><span>Boxers</span></label><label><input type="radio" name="want" value="Tank tops"><span>Tanks</span></label><label><input type="radio" name="want" value="Both"><span>Both</span></label></div></fieldset>
-        <fieldset><legend data-e="Size question">Your size</legend><div class="pick"><label><input type="radio" name="size" value="S"><span>S</span></label><label><input type="radio" name="size" value="M"><span>M</span></label><label><input type="radio" name="size" value="L"><span>L</span></label><label><input type="radio" name="size" value="XL"><span>XL</span></label><label><input type="radio" name="size" value="2XL"><span>2XL</span></label><label><input type="radio" name="size" value="3XL"><span>3XL</span></label></div></fieldset>
         <button id="go"><span data-e="Button">Claim my spot</span></button>
         <p id="err" role="alert"></p>
       </form>
@@ -90,18 +82,17 @@ function cloth(c){const gl=c.getContext("webgl",{antialias:false,preserveDrawing
   still.addEventListener("change",()=>requestAnimationFrame(loop));addEventListener("resize",()=>draw(performance.now()))}
 cloth(document.getElementById("cloth"));
 
-const FORM="https://docs.google.com/forms/d/e/1FAIpQLSdDcCp_UXt421jr-fApaPYYJeWl2b0_1M5L-5ESGGjQRbamtg/formResponse",FIELD="entry.1275120608",NAME="entry.335861503",WANT="entry.1737560729",SIZE="entry.641796978";
+const FORM="https://docs.google.com/forms/d/e/1FAIpQLSdDcCp_UXt421jr-fApaPYYJeWl2b0_1M5L-5ESGGjQRbamtg/formResponse",FIELD="entry.1275120608";
 const $=i=>document.getElementById(i),stage=$("stage");
 $("f").addEventListener("submit",async e=>{
   e.preventDefault();
   if(location.hash==="#edit")return;
-  const n=$("nm").value.trim(),v=$("em").value.trim(),got=k=>document.querySelector(`[name=${k}]:checked`)?.value;
-  if(!n){$("err").textContent="Add your name.";$("nm").focus();return}
+  const v=$("em").value.trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){$("err").textContent="Enter a full email, like name@example.com.";$("em").focus();return}
   if($("hp").value)return;
   $("err").textContent="";$("go").disabled=true;
   try{
-    await fetch(FORM,{method:"POST",mode:"no-cors",body:new URLSearchParams({[NAME]:n,[FIELD]:v,...(got("want")&&{[WANT]:got("want")}),...(got("size")&&{[SIZE]:got("size")})})});
+    await fetch(FORM,{method:"POST",mode:"no-cors",body:new URLSearchParams({[FIELD]:v})});
     stage.classList.add("in");
   }catch(_){$("err").textContent="That didn’t go through. Check your connection and try again."}
   $("go").disabled=false;
@@ -109,7 +100,7 @@ $("f").addEventListener("submit",async e=>{
 /* Edit mode: open the page with #edit on the end of the address. Visitors never see it. */
 if(location.hash==="#edit"){
   const st=document.createElement("style");st.className="ed";
-  st.textContent=`body{padding:52px 0 0 190px}#stage{min-height:calc(100vh - 52px)}#mark,#tag,#ask{animation:none!important}
+  st.textContent=`body{padding:52px 0 0 190px}#stage{height:calc(100vh - 52px)}#mark,#tag,#ask{animation:none!important}
   .edbar{position:fixed;z-index:9;top:0;left:0;right:0;height:52px;background:#fff;border-bottom:1px solid #ccc;display:flex;align-items:center;gap:6px;padding:0 14px;font:14px system-ui}
   .edside{position:fixed;z-index:8;top:52px;left:0;bottom:0;width:190px;background:#fff;border-right:1px solid #ccc;padding:14px 8px;font:14px system-ui}
   .edbar button,.edside button{font:inherit;color:#000;background:none;border:0;border-radius:6px;padding:8px 10px;cursor:pointer}
